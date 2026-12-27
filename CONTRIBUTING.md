@@ -13,6 +13,7 @@ Thanks for helping make the little snow fox's winter night even better.
 make build     # sync bin/cedar from src/cedar.py
 make test      # run the full test suite
 make check     # build + test
+make package   # build the versioned release archive and checksum
 make snapshot  # render one frame to the terminal
 ```
 
@@ -26,3 +27,9 @@ make snapshot  # render one frame to the terminal
 ## Commit Messages
 
 Conventional Commits prefixes are recommended: `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`.
+
+## Releases
+
+1. Update `VERSION` in `src/cedar.py` and add the release notes to `CHANGELOG.md`.
+2. Run `make package` to sync the executable, run tests, and create the release archive and checksum in `dist/`.
+3. Push a version tag matching `VERSION` (for example, `v1.2.0`). GitHub Actions publishes the archive and checksum as a GitHub Release.

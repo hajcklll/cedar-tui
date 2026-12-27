@@ -43,6 +43,16 @@ The script installs the game to `~/.local/share/cedar/cedar.py` and creates the 
 
 Uninstall with `./install.sh --uninstall`.
 
+**Release archive**
+
+Download the latest `cedar-<version>.tar.gz` from [GitHub Releases](https://github.com/hajcklll/cedar-tui/releases/latest), then extract it and run the installer:
+
+```bash
+tar -xzf cedar-<version>.tar.gz
+cd cedar-<version>
+./install.sh
+```
+
 **Manual / no-install**
 
 ```bash
@@ -112,6 +122,7 @@ Only edit `src/cedar.py`, then run `make build` to sync `bin/cedar`:
 make build     # sync bin/cedar
 make test      # run the full test suite (stdlib only)
 make check     # build + test
+make package   # build the release archive and SHA-256 checksum
 make snapshot  # render one frame to the terminal
 ```
 
@@ -120,6 +131,10 @@ The suite covers CLI options, snapshot frames for every theme / texture, `NO_COL
 ### License
 
 [MIT](LICENSE)
+
+### Contributors
+
+- [@hajcklll](https://github.com/hajcklll)
 
 ---
 
@@ -159,6 +174,16 @@ cd cedar-tui
 脚本会把成品安装到 `~/.local/share/cedar/cedar.py`，并在 `~/.local/bin/cedar` 创建启动入口。如果 `~/.local/bin` 不在 `PATH` 中，把 `export PATH="$HOME/.local/bin:$PATH"` 加进 `~/.bashrc` 或 `~/.zshrc` 后重开终端。
 
 卸载：`./install.sh --uninstall`。
+
+**发行包安装**
+
+从 [GitHub Releases](https://github.com/hajcklll/cedar-tui/releases/latest) 下载最新的 `cedar-<version>.tar.gz`，解压后运行安装脚本：
+
+```bash
+tar -xzf cedar-<version>.tar.gz
+cd cedar-<version>
+./install.sh
+```
 
 **手动安装 / 免安装**
 
@@ -229,6 +254,7 @@ cp bin/cedar ~/.local/bin/cedar && chmod +x ~/.local/bin/cedar
 make build     # 同步 bin/cedar
 make test      # 运行全部测试（仅标准库）
 make check     # build + test
+make package   # 构建发行包与 SHA-256 校验文件
 make snapshot  # 终端里渲染一帧快照
 ```
 
@@ -237,3 +263,7 @@ make snapshot  # 终端里渲染一帧快照
 ### 许可
 
 [MIT](LICENSE)
+
+### 贡献者
+
+- [@hajcklll](https://github.com/hajcklll)
