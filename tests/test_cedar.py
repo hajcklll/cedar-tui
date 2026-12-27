@@ -29,9 +29,11 @@ def load_cedar():
 
 def run_cli(*args: str, env: dict[str, str] | None = None, timeout: float = 20.0):
     base = dict(os.environ)
-    base.setdefault('COLUMNS', '100')
-    base.setdefault('LINES', '32')
-    base.setdefault('TERM', 'xterm-256color')
+    base['COLUMNS'] = '100'
+    base['LINES'] = '32'
+    base['TERM'] = 'xterm-256color'
+    base['COLORTERM'] = 'truecolor'
+    base.pop('NO_COLOR', None)
     if env:
         base.update(env)
     return subprocess.run(
@@ -195,12 +197,13 @@ class TestGameLogic(unittest.TestCase):
     def make_game(self, *cli: str):
         c = self.cedar
         old_argv = sys.argv
-        old_env = {k: os.environ.get(k) for k in ('COLUMNS', 'LINES', 'NO_COLOR', 'TERM')}
+        old_env = {k: os.environ.get(k) for k in ('COLUMNS', 'LINES', 'NO_COLOR', 'TERM', 'COLORTERM')}
         try:
             sys.argv = ['cedar', *cli]
-            os.environ.update({'COLUMNS': '100', 'LINES': '32', 'TERM': 'xterm-256color'})
+            os.environ.update({'COLUMNS': '100', 'LINES': '32', 'TERM': 'xterm-256color', 'COLORTERM': 'truecolor'})
             os.environ.pop('NO_COLOR', None)
             args = c.parse_args()
+            return c.CedarGame(args)
         finally:
             sys.argv = old_argv
             for k, v in old_env.items():
@@ -208,7 +211,6 @@ class TestGameLogic(unittest.TestCase):
                     os.environ.pop(k, None)
                 else:
                     os.environ[k] = v
-        return c.CedarGame(args)
 
     def test_quit_keys(self):
         for key in ('q', 'Q', '\x1b', '\x03'):
