@@ -25,6 +25,8 @@ import time
 import tty
 import unicodedata
 
+VERSION = '1.1.0'
+
 # ---------------------------------------------------------------------------
 # Palettes (exact monochrome tones from NO_25-cedar.html)
 # ---------------------------------------------------------------------------
@@ -3453,6 +3455,7 @@ def parse_args() -> argparse.Namespace:
         prog='cedar',
         description='NO.25 · 松 — 单色像素冬夜终端小游戏 & 屏保',
     )
+    p.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
     p.add_argument('-s', '--screensaver', action='store_true', help='屏保模式（无底部提示，按任意键退出）')
     p.add_argument('--clock', action='store_true', help='右上角显示极简时钟与日期')
     p.add_argument('--paper', action='store_true', help='启动时使用暖纸白天主题')

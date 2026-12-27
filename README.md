@@ -4,10 +4,13 @@
 
 ## 目录结构
 
-- `bin/cedar`：可直接运行的成品可执行脚本
+- `bin/cedar`：可直接运行的成品可执行脚本（由 `make build` 从 `src/cedar.py` 同步）
 - `src/cedar.py`：完整源代码（仅使用 Python 标准库，无 pip 依赖）
 - `web/NO_25-cedar.html`：原始网页版参考文件
+- `tests/test_cedar.py`：零依赖 unittest 测试套件
+- `Makefile`：常用开发命令（`build` / `test` / `check` / `snapshot` 等）
 - `install.sh`：一键安装 / 卸载脚本
+- `CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`：版本记录、贡献指南与 MIT 许可
 - `README.md`：本说明与安装步骤
 
 ## 环境要求
@@ -68,6 +71,8 @@ chmod +x ~/.local/bin/cedar
 | `cedar --no-intro` | 跳过开场动画 |
 | `cedar --intro` | 屏保模式下也先播放开场动画 |
 | `cedar --fps 24` | 设置目标帧率（默认 `24`） |
+| `cedar --snapshot 2` | 模拟指定秒数后渲染一帧到 stdout 并退出（测试用） |
+| `cedar --version` | 显示版本号 |
 | `cedar --help` | 查看全部参数 |
 
 ## 交互说明
@@ -104,3 +109,20 @@ chmod +x ~/.local/bin/cedar
 - 拖 8 件装饰物（素球/棱晶/丝带 `ribbonL`/结扣/铃铛/雪徽/星芒/彩带 `ribbonR`）挂树或放回木架
 - 点击或抽离右侧木棍可倾斜木架滑落装饰；点倾斜木板或地上木棍即可扶平复位
 - 点击画架换肌理、发条钥匙开关自转、信箱立小旗开关题字、树顶星强制起风 15 秒、月亮/太阳切换昼夜、提灯开关光晕
+
+## 开发与测试
+
+只改 `src/cedar.py`，改完用 `make build` 同步 `bin/cedar`：
+
+```bash
+make build     # 同步 bin/cedar
+make test      # 运行全部测试（仅标准库）
+make check     # build + test
+make snapshot  # 终端里渲染一帧快照
+```
+
+测试覆盖 CLI 参数、各主题 / 肌理快照帧、`NO_COLOR` 降级、非 TTY 回退、画布渲染、按键交互、雪球→雪人流程、闲置屏保与安装脚本，共 29 项。CI 在 Python 3.10 / 3.11 / 3.12 / 3.13 上运行同一套测试。
+
+## 许可
+
+[MIT](LICENSE)

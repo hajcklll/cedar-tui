@@ -17,6 +17,11 @@ if ! command -v python3 >/dev/null 2>&1; then
   exit 1
 fi
 
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' 2>/dev/null; then
+  echo "错误：需要 Python 3.10 或更高版本（当前：$(python3 -V 2>&1)）。" >&2
+  exit 1
+fi
+
 SRC_FILE="${SCRIPT_DIR}/src/cedar.py"
 if [[ ! -f "$SRC_FILE" ]]; then
   SRC_FILE="${SCRIPT_DIR}/bin/cedar"
