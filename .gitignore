@@ -5,13 +5,13 @@ __pycache__/
 .venv/
 venv/
 
-# 构建 / 打包产物
+# Build / packaging artifacts
 dist/
 build/
 *.tar
 *.tar.gz
 
-# 编辑器与系统
+# Editors & OS
 .DS_Store
 *.swp
 *.swo

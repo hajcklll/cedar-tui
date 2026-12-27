@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NO.25 · 松 (Cedar) — Monochrome Pixel Winter Terminal Game & Screensaver
+NO.25 · Cedar — Monochrome Pixel Winter Terminal Game & Screensaver
 Inspired by NO_25-cedar.html, rendered with 2x-vertical TrueColor Unicode half-blocks.
 
 Zero external dependencies (Python 3 stdlib only).
@@ -25,7 +25,7 @@ import time
 import tty
 import unicodedata
 
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 
 # ---------------------------------------------------------------------------
 # Palettes (exact monochrome tones from NO_25-cedar.html)
@@ -107,7 +107,7 @@ BAYER = (
     (15, 7, 13, 5),
 )
 
-MODES = ('像素', '版画', '镂空')
+MODES = ('Pixel', 'Woodcut', 'Wire')
 
 FONT_3X5 = {
     'M': ('1.1', '111', '1.1', '1.1', '1.1'),
@@ -1202,14 +1202,14 @@ class CedarGame:
 
         # 8 ornaments (4 perched on the hinged shelf!)
         self.items = [
-            {'id': 0, 'type': 'bauble',    'name': '素球', 'on_tree': True,  'rel_y': 0.30, 'rel_phi': 0.3,  'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 1, 'type': 'prism',     'name': '棱晶', 'on_tree': False, 'rel_y': 0.52, 'rel_phi': 1.2,  'on_shelf': True,  'shelf_u': 0.82, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 2, 'type': 'ribbonL',   'name': '丝带', 'on_tree': True,  'rel_y': 0.62, 'rel_phi': -0.8, 'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 3, 'type': 'bow',       'name': '结扣', 'on_tree': True,  'rel_y': 0.44, 'rel_phi': 2.5,  'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 4, 'type': 'bell',      'name': '铃铛', 'on_tree': False, 'rel_y': 0.72, 'rel_phi': 0.0,  'on_shelf': True,  'shelf_u': 0.60, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 5, 'type': 'snowflake', 'name': '雪徽', 'on_tree': False, 'rel_y': 0.24, 'rel_phi': -1.9, 'on_shelf': True,  'shelf_u': 0.38, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 6, 'type': 'star',      'name': '星芒', 'on_tree': False, 'rel_y': 0.80, 'rel_phi': 1.8,  'on_shelf': True,  'shelf_u': 0.16, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
-            {'id': 7, 'type': 'ribbonR',   'name': '彩带', 'on_tree': False, 'rel_y': 0.56, 'rel_phi': -2.7, 'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': True},
+            {'id': 0, 'type': 'bauble',    'name': 'Bauble', 'on_tree': True,  'rel_y': 0.30, 'rel_phi': 0.3,  'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 1, 'type': 'prism',     'name': 'Prism', 'on_tree': False, 'rel_y': 0.52, 'rel_phi': 1.2,  'on_shelf': True,  'shelf_u': 0.82, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 2, 'type': 'ribbonL',   'name': 'Ribbon', 'on_tree': True,  'rel_y': 0.62, 'rel_phi': -0.8, 'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 3, 'type': 'bow',       'name': 'Bow', 'on_tree': True,  'rel_y': 0.44, 'rel_phi': 2.5,  'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 4, 'type': 'bell',      'name': 'Bell', 'on_tree': False, 'rel_y': 0.72, 'rel_phi': 0.0,  'on_shelf': True,  'shelf_u': 0.60, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 5, 'type': 'snowflake', 'name': 'Snowflake', 'on_tree': False, 'rel_y': 0.24, 'rel_phi': -1.9, 'on_shelf': True,  'shelf_u': 0.38, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 6, 'type': 'star',      'name': 'Star', 'on_tree': False, 'rel_y': 0.80, 'rel_phi': 1.8,  'on_shelf': True,  'shelf_u': 0.16, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': False},
+            {'id': 7, 'type': 'ribbonR',   'name': 'Streamer', 'on_tree': False, 'rel_y': 0.56, 'rel_phi': -2.7, 'on_shelf': False, 'shelf_u': 0.0, 'shelf_v': 0.0, 'x': 0.0, 'y': 0.0, 'vx': 0.0, 'vy': 0.0, 'on_ground': True},
         ]
 
         # Living snow fox inside main scene
@@ -1379,7 +1379,7 @@ class CedarGame:
             self.gust_left = dur
         elif self.gust_left <= 0:
             self.gust_left = random.uniform(4.0, 8.0)
-        self.show_toast('起风啦 · 枝雪纷飞')
+        self.show_toast('Wind rising · Snow flurry')
 
     def toggle_theme(self) -> None:
         if self.theme_t < 0:
@@ -1387,11 +1387,11 @@ class CedarGame:
 
     def cycle_mode(self) -> None:
         self.mode_idx = (self.mode_idx + 1) % len(MODES)
-        self.show_toast(f'肌理 · {MODES[self.mode_idx]}')
+        self.show_toast(f'Texture · {MODES[self.mode_idx]}')
 
     def toggle_lantern(self) -> None:
         self.lantern_lit = not self.lantern_lit
-        self.show_toast('提灯 · 点亮' if self.lantern_lit else '提灯 · 熄灭')
+        self.show_toast('Lantern · Lit' if self.lantern_lit else 'Lantern · Out')
 
     def toggle_shelf(self) -> None:
         if self.stick['propped']:
@@ -1399,7 +1399,7 @@ class CedarGame:
             self.stick['on_ground'] = False
             self.stick['vx'] = -18.0
             self.stick['vy'] = -12.0
-            self.show_toast('抽掉木棍 · 架子倾斜啦')
+            self.show_toast('Stick pulled · Shelf tilts')
         else:
             self.restore_shelf()
 
@@ -1411,7 +1411,7 @@ class CedarGame:
         self.stick['vx'] = 0.0
         self.stick['vy'] = 0.0
         self.shelf_ang_vel = -2.4
-        self.show_toast('扶好架子 · 木棍支稳啦')
+        self.show_toast('Shelf restored · Stick in place')
 
     def spawn_puff(self, x: float, y: float, vx: float, vy: float, amt: float = 0.0) -> None:
         if len(self.puffs) > 220:
@@ -1704,7 +1704,7 @@ class CedarGame:
         self.hover_stick = False if (self.hover_ball or self.hover_item or self.hover_snowman) else self.hit_test_stick(px, py)
         self.hover_shelf = False if (self.hover_ball or self.hover_item or self.hover_snowman or self.hover_stick) else self.hit_test_tilted_shelf(px, py)
 
-    def shatter_snowman(self, sm: dict, msg: str = '哎呀 · 雪人摔散了') -> None:
+    def shatter_snowman(self, sm: dict, msg: str = 'Oops · Snowman fell apart') -> None:
         total_r = sm['body_r'] + sm['head_r']
         cnt = int(16 + total_r * 2.5)
         for _ in range(cnt):
@@ -1719,13 +1719,13 @@ class CedarGame:
 
     def nudge_snowman(self, direction: int) -> None:
         if not self.snowmen:
-            self.show_toast('还没有雪人 · 按 n 叠一个')
+            self.show_toast('No snowman yet · Press n to build one')
             return
         sm = self.snowmen[-1]
         sm['vx'] = direction * 26.0
         sm['b_vel'] = -12.0
         sm['on_ground'] = True
-        self.show_toast('推了推雪人')
+        self.show_toast('Nudged the snowman')
 
     def key_roll_snowball(self) -> None:
         # Either grow an existing small snowball or scoop a new one!
@@ -1735,10 +1735,10 @@ class CedarGame:
             before = b['mass']
             self.roll_ball(b, b['x'] + direction * 8.0)
             b['vx'] = direction * 18.0
-            self.show_toast('滚大了雪球 · 再按 b 继续滚' if b['mass'] > before else '这里没雪了 · 推着走')
+            self.show_toast('Snowball grew · Press b to roll more' if b['mass'] > before else 'No snow here · Just roll it along')
             return
         if len(self.snowballs) >= 6:
-            self.show_toast('雪球够多啦 · 按 n 叠成雪人')
+            self.show_toast('Plenty of snowballs · Press n to build a snowman')
             return
         side = 1 if len(self.snowballs) % 2 == 0 else -1
         bx = max(10.0, min(self.w - 10.0, self.cx + side * max(20.0, self.w * 0.25) + random.uniform(-3, 3)))
@@ -1753,7 +1753,7 @@ class CedarGame:
         self.grow_ball(b, max(0.8, got))
         self.snowballs.append(b)
         self.spawn_puff(bx, self.ground_y - 1, random.uniform(-6, 6), -8)
-        self.show_toast('揉好雪球啦 · 按 n 叠成雪人')
+        self.show_toast('Snowball ready · Press n to build a snowman')
 
     def key_stack_snowman(self) -> None:
         if len(self.snowballs) < 2:
@@ -1764,7 +1764,7 @@ class CedarGame:
         b2 = self.snowballs[-1]
         self.merge_into_snowman(b1, b2)
 
-    def shatter_ball(self, b: dict, msg: str = '啪 · 雪球摔散了') -> None:
+    def shatter_ball(self, b: dict, msg: str = 'Poof · Snowball fell apart') -> None:
         cnt = int(8 + b['r'] * 2.5)
         for _ in range(cnt):
             self.spawn_puff(
@@ -1795,7 +1795,7 @@ class CedarGame:
             self.deposit_snow(old['x'], old['mass'] * 0.6)
         for _ in range(14):
             self.spawn_puff(sx + random.uniform(-5, 5), self.ground_y - 4, random.uniform(-16, 16), random.uniform(-16, -6))
-        self.show_toast('堆好雪人啦！')
+        self.show_toast('Snowman built!')
 
     def launch_sky_text(self, origin_x: float, origin_y: float, text: str = 'MERRY CHRISTMAS') -> None:
         step = 4
@@ -1839,7 +1839,7 @@ class CedarGame:
         f['state_timer'] = 1.8
         for _ in range(6):
             self.spawn_puff(f['x'] + random.uniform(-4, 4), f['y'] - 5, random.uniform(-10, 10), random.uniform(-12, -5))
-        self.show_toast('雪狐 · 开心地蹭了蹭你')
+        self.show_toast('Fox · happily nuzzles you')
 
     def bonk_fox(self, ivx: float) -> None:
         f = self.fox
@@ -1852,7 +1852,7 @@ class CedarGame:
         f['state_timer'] = 1.2
         for _ in range(10):
             self.spawn_puff(f['x'] + random.uniform(-4, 4), f['y'] - 4, random.uniform(-18, 18), random.uniform(-14, -5))
-        self.show_toast('雪狐 · 被砸懵抖了抖雪！')
+        self.show_toast('Fox · bonked and shakes off the snow!')
 
     def shelf_y_at(self, x: float) -> float:
         return self.shelf_hinge_y + math.sin(self.shelf_angle) * (self.shelf_hinge_x - x)
@@ -1906,20 +1906,20 @@ class CedarGame:
         elif key in ('w', 'W'):
             n = self.sweep_at(self.cx + random.uniform(-10, 10), (self.tree_top + self.tree_bot) * 0.5, 0.45, 22.0)
             self.trigger_tree_shake(1.8)
-            self.show_toast('拂树扫雪' if n > 0.1 else '树枝干干净净啦')
+            self.show_toast('Swept the tree' if n > 0.1 else 'The branches are already clean')
         elif key in ('1', 'm', 'M'):
             self.cycle_mode()
         elif key in ('2', 't', 'T'):
             self.toggle_theme()
         elif key in ('3', 'r', 'R'):
             self.auto_spin = not self.auto_spin
-            self.show_toast('自转 · 开启' if self.auto_spin else '自转 · 关闭')
+            self.show_toast('Auto-spin · On' if self.auto_spin else 'Auto-spin · Off')
         elif key in ('5', 'o', 'O'):
             self.show_orbit = not self.show_orbit
-            self.show_toast('题字 · 开启' if self.show_orbit else '题字 · 关闭')
+            self.show_toast('Lettering · On' if self.show_orbit else 'Lettering · Off')
         elif key in ('6', 'p', 'P'):
             self.show_scan = not self.show_scan
-            self.show_toast('剖面 · 开启' if self.show_scan else '剖面 · 关闭')
+            self.show_toast('Scanlines · On' if self.show_scan else 'Scanlines · Off')
         elif key in ('l', 'L'):
             self.toggle_lantern()
         elif key in ('f', 'F'):
@@ -1936,7 +1936,7 @@ class CedarGame:
             self.toggle_shelf()
         elif key in ('c', 'C'):
             self.show_clock = not self.show_clock
-            self.show_toast('时钟 · 开启' if self.show_clock else '时钟 · 关闭')
+            self.show_toast('Clock · On' if self.show_clock else 'Clock · Off')
         elif key in ('i', 'I'):
             self.intro = FoxIntro(self.w, self.h)
         elif key in ('s', 'S'):
@@ -1977,7 +1977,7 @@ class CedarGame:
                     self.deposit_snow(self.drag_last_x, self.roll_pool)
                     self.roll_pool = 0.0
                 elif self.rolling_ball is not None:
-                    self.show_toast('揉好雪球 · 试着两个叠起来')
+                    self.show_toast('Snowball ready · Try stacking two')
                     self.rolling_ball = None
 
             elif self.drag_mode == 'ball' and self.drag_obj:
@@ -1996,11 +1996,11 @@ class CedarGame:
                     if self.is_in_tree(b['x'], b['y']) and b['y'] < self.tree_bot - 3:
                         self.trigger_tree_shake(2.4 + b['r'] * 0.25, b['x'], b['y'])
                         self.snowballs = [s for s in self.snowballs if s['id'] != b['id']]
-                        self.shatter_ball(b, '砸中圣诞树 · 抖抖雪！')
+                        self.shatter_ball(b, 'Hit the Christmas tree · Shake it off!')
                     elif abs(b['x'] - self.fox['x']) < 8 and abs(b['y'] - (self.fox['y'] - 4)) < 7:
                         self.bonk_fox(self.throw_vx if abs(self.throw_vx) > 2 else (b['x'] - self.drag_start_x))
                         self.snowballs = [s for s in self.snowballs if s['id'] != b['id']]
-                        self.shatter_ball(b, '雪狐 · 被砸懵抖了抖雪！')
+                        self.shatter_ball(b, 'Fox · bonked and shakes off the snow!')
                     else:
                         b['drop_start_y'] = b['y']
                         b['vx'] = self.throw_vx * 0.72
@@ -2026,8 +2026,8 @@ class CedarGame:
                             collided = other
                             break
                     if collided is not None:
-                        self.shatter_snowman(sm, '撞到一起 · 双双散架啦')
-                        self.shatter_snowman(collided, '撞到一起 · 双双散架啦')
+                        self.shatter_snowman(sm, 'Crash · Both snowmen fell apart')
+                        self.shatter_snowman(collided, 'Crash · Both snowmen fell apart')
                         self.snowmen = [x for x in self.snowmen if x is not sm and x is not collided]
                     else:
                         sm['drop_start_y'] = sm['y']
@@ -2057,7 +2057,7 @@ class CedarGame:
                     it['on_ground'] = False
                     it['rel_y'] = (ty - self.tree_top) / max(1.0, self.tree_bot - self.tree_top)
                     it['rel_phi'] = math.asin(max(-0.92, min(0.92, (self.drag_px - self.cx) / r))) - self.angle
-                    self.show_toast(f"挂上 {it['name']}")
+                    self.show_toast(f"Hung up {it['name']}")
                 elif (self.shelf_hinge_x - self.shelf_len <= self.drag_px <= self.shelf_hinge_x - 1
                       and abs(self.drag_py - self.shelf_y_at(self.drag_px)) <= 5.5):
                     it['on_tree'] = False
@@ -2067,7 +2067,7 @@ class CedarGame:
                     it['shelf_v'] = 0.0
                     it['vx'] = 0.0
                     it['vy'] = 0.0
-                    self.show_toast(f"放上架子 · {it['name']}")
+                    self.show_toast(f"On the shelf · {it['name']}")
                 else:
                     it['on_tree'] = False
                     it['on_shelf'] = False
@@ -2112,7 +2112,7 @@ class CedarGame:
                 b['drop_start_y'] = b['y']
                 if b['r'] >= self.max_ball_r():
                     self.snowballs = [s for s in self.snowballs if s['id'] != b['id']]
-                    self.shatter_ball(b, '雪球滚太大 · 自己散开啦')
+                    self.shatter_ball(b, 'Snowball got too big · Burst apart')
                     self.drag_obj = None
                     self.drag_mode = 'idle'
             elif self.drag_mode == 'snowman' and self.drag_obj:
@@ -2156,7 +2156,7 @@ class CedarGame:
                             self.rolling_ball = b
                         elif self.time - self.last_dry_toast > 2.2:
                             self.last_dry_toast = self.time
-                            self.show_toast('雪球够多啦 · 先叠几个雪人')
+                            self.show_toast('Plenty of snowballs · Build a few snowmen first')
                 else:
                     before = self.rolling_ball['mass']
                     moved = self.roll_ball(self.rolling_ball, tx)
@@ -2167,12 +2167,12 @@ class CedarGame:
                     if self.rolling_ball['r'] >= self.max_ball_r():
                         rb = self.rolling_ball
                         self.snowballs = [s for s in self.snowballs if s['id'] != rb['id']]
-                        self.shatter_ball(rb, '雪球太大 · 自己散开啦')
+                        self.shatter_ball(rb, 'Snowball got too big · Burst apart')
                         self.rolling_ball = None
                         self.drag_mode = 'idle'
                 if dry and self.time - self.last_dry_toast > 2.2:
                     self.last_dry_toast = self.time
-                    self.show_toast('这里没有雪 · 雪球能滚但不会变大')
+                    self.show_toast("No snow here · It rolls but won't grow")
             else:
                 # True idle hover: update 4-corner selection reticle & gently brush snow off tree!
                 self.update_hover(px, py)
@@ -2237,7 +2237,7 @@ class CedarGame:
                 self.drag_off_x = self.stick['x'] - px
                 self.drag_off_y = self.stick['y'] - py
                 self.drag_mode = 'stick'
-                self.show_toast('抽掉木棍 · 架子倾斜啦')
+                self.show_toast('Stick pulled · Shelf tilts')
                 return True
 
             # 3. Built snowmen -> drag to move/collide, quick tap to wave & toss sky text!
@@ -2263,13 +2263,13 @@ class CedarGame:
                         self.cycle_mode()
                     elif toy['name'] == 'mailbox':
                         self.show_orbit = not self.show_orbit
-                        self.show_toast('题字 · 开启' if self.show_orbit else '题字 · 关闭')
+                        self.show_toast('Lettering · On' if self.show_orbit else 'Lettering · Off')
                     elif toy['name'] == 'key':
                         self.auto_spin = not self.auto_spin
-                        self.show_toast('自转 · 开启' if self.auto_spin else '自转 · 关闭')
+                        self.show_toast('Auto-spin · On' if self.auto_spin else 'Auto-spin · Off')
                     elif toy['name'] == 'star':
                         self.trigger_gust(15.0)
-                        self.show_toast('星光唤风 · 起风 15 秒')
+                        self.show_toast('Starlight calls the wind · Gust for 15s')
                     return True
 
             # 3.9 Moon / sun -> day/night switch
@@ -2509,7 +2509,7 @@ class CedarGame:
                     b['vx'] = 0.0
                 if b['r'] >= self.max_ball_r():
                     self.snowballs = [s for s in self.snowballs if s['id'] != b['id']]
-                    self.shatter_ball(b, '雪球滚太大 · 自己散开啦')
+                    self.shatter_ball(b, 'Snowball got too big · Burst apart')
                 continue
 
             # Parabolic air flight
@@ -2540,14 +2540,14 @@ class CedarGame:
             if abs(b['vx']) > 10.0 and self.is_in_tree(b['x'], b['y']) and b['y'] < self.tree_bot - 3:
                 self.trigger_tree_shake(2.4 + b['r'] * 0.2, b['x'], b['y'])
                 self.snowballs = [s for s in self.snowballs if s['id'] != b['id']]
-                self.shatter_ball(b, '砸中圣诞树 · 抖抖雪！')
+                self.shatter_ball(b, 'Hit the Christmas tree · Shake it off!')
                 continue
 
             # Mid-air snowball hits snow fox -> startled bonk!
             if abs(b['x'] - self.fox['x']) <= 7 and abs(b['y'] - (self.fox['y'] - 4)) <= 6:
                 self.bonk_fox(b['vx'] if abs(b['vx']) > 1 else (1 if self.fox['x'] >= b['x'] else -1))
                 self.snowballs = [s for s in self.snowballs if s['id'] != b['id']]
-                self.shatter_ball(b, '雪狐 · 被砸懵抖了抖雪！')
+                self.shatter_ball(b, 'Fox · bonked and shakes off the snow!')
                 continue
 
             # Falling snowball lands on top of another grounded snowball -> merges into waving snowman!
@@ -2593,7 +2593,7 @@ class CedarGame:
                 if hit is not None and hit['ny'] < -0.7:
                     if hit['speed'] > 75.0 or (sm['y'] - sm.get('drop_start_y', sm['y'])) > max_fall:
                         self.snowmen.pop(i)
-                        self.shatter_snowman(sm, '哎呀 · 雪人摔散了')
+                        self.shatter_snowman(sm, 'Oops · Snowman fell apart')
                         i -= 1
                         continue
                     sm['drop_start_y'] = sm['y']
@@ -2609,8 +2609,8 @@ class CedarGame:
                         bumped = other
                         break
                 if bumped is not None:
-                    self.shatter_snowman(sm, '撞到一起 · 双双散架啦')
-                    self.shatter_snowman(bumped, '撞到一起 · 双双散架啦')
+                    self.shatter_snowman(sm, 'Crash · Both snowmen fell apart')
+                    self.shatter_snowman(bumped, 'Crash · Both snowmen fell apart')
                     self.snowmen = [x for x in self.snowmen if x is not sm and x is not bumped]
                     break
 
@@ -2618,7 +2618,7 @@ class CedarGame:
                     fall_dist = (self.ground_y - 1.0) - sm.get('drop_start_y', self.ground_y - 1.0)
                     if fall_dist > max_fall or sm['vy'] > 80.0:
                         self.snowmen.pop(i)
-                        self.shatter_snowman(sm, '哎呀 · 雪人摔散了')
+                        self.shatter_snowman(sm, 'Oops · Snowman fell apart')
                         i -= 1
                         continue
                     sm['y'] = float(self.ground_y - 1.0)
@@ -2640,8 +2640,8 @@ class CedarGame:
                         bumped = other
                         break
                 if bumped is not None:
-                    self.shatter_snowman(sm, '撞到一起 · 双双散架啦')
-                    self.shatter_snowman(bumped, '撞到一起 · 双双散架啦')
+                    self.shatter_snowman(sm, 'Crash · Both snowmen fell apart')
+                    self.shatter_snowman(bumped, 'Crash · Both snowmen fell apart')
                     self.snowmen = [x for x in self.snowmen if x is not sm and x is not bumped]
                     break
 
@@ -2811,7 +2811,7 @@ class CedarGame:
         avg_snow = sum(self.ground_snow) / max(1, len(self.ground_snow))
         if not self.melting and avg_snow > 4.1:
             self.melting = True
-            self.show_toast('积雪太厚 · 开始消融')
+            self.show_toast('Snow too thick · Starting to melt')
         elif self.melting and avg_snow < 2.6:
             self.melting = False
         for x in range(self.w):
@@ -3047,7 +3047,7 @@ class CedarGame:
                 if scan_hit and on_edge:
                     cv.pxi(x, y, pal[8])
                     continue
-                if self.mode_idx == 2:  # 镂空 wireframe
+                if self.mode_idx == 2:  # Wireframe cut-out
                     if is_snow:
                         cv.pxi(x, y, pal[8])
                     elif on_edge:
@@ -3056,14 +3056,14 @@ class CedarGame:
                 if is_snow:
                     cv.pxi(x, y, pal[8 if dx < 0 else 7])
                     continue
-                if self.mode_idx == 1:  # 版画 Bayer woodcut dithering
+                if self.mode_idx == 1:  # Bayer woodcut dithering
                     nx = dx / max(1.0, r_actual)
                     lum = max(0.0, min(1.0, 0.58 - nx * 0.36 - (0.32 if tier > 0 and local_t < 0.22 else 0.0)))
                     sc = lum * 5.2 + 1.0
                     base = int(sc)
                     dith = 1 if (BAYER[y & 3][x & 3] / 16.0) < (sc - base) else 0
                     cv.pxi(x, y, pal[max(1, min(6, base + dith))])
-                else:  # 像素 flat 4-tone cel shading
+                else:  # Flat 4-tone cel shading
                     if on_edge:
                         tone = 2 if dx < 0 else 1
                     elif tier > 0 and local_t < 0.20:
@@ -3373,13 +3373,13 @@ class CedarGame:
                 cv.put_text_center(1, f' {self.toast} ', pal[8], pal[2])
             if self.show_help:
                 help_lines = (
-                    '←/→ 转树  Space 起风  w 扫雪  b 滚雪球  n 叠雪人  [/] 推雪人  f 摸狐狸',
-                    'l 提灯  x 抽木棍  m 肌理  t 昼夜  r 自转  o 题字  p 剖面  i 开场  s 屏保  q 退出',
+                    '←/→ Spin  Space Wind  w Sweep  b Snowball  n Snowman  [/] Push  f Pet fox',
+                    'l Lantern  x Stick  m Texture  t Day/Night  r Spin  o Orbit  p Scan  i Intro  s Screen  q Quit',
                 )
                 r0 = max(1, cv.rows - 3)
                 cv.put_text_center(r0, f' {help_lines[0]} ', pal[8], pal[1])
                 cv.put_text_center(r0 + 1, f' {help_lines[1]} ', pal[7], pal[1])
-            bar = f' NO.25·松  {MODES[self.mode_idx]}  {"纸" if self.is_paper else "墨"}  雪{int(round(sum(self.snow_map)/len(self.snow_map)*100)):02d}%  球{len(self.snowballs)}  ? 帮助  s 屏保  q 退出 '
+            bar = f' NO.25·Cedar  {MODES[self.mode_idx]}  {"Paper" if self.is_paper else "Ink"}  Snow {int(round(sum(self.snow_map)/len(self.snow_map)*100)):02d}%  Balls {len(self.snowballs)}  ? Help  s Screen  q Quit '
             cv.put_text_center(cv.rows - 1, bar, pal[6], pal[1])
 
         return cv.render_ansi()
@@ -3453,19 +3453,19 @@ def read_events(timeout: float) -> list[tuple]:
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
         prog='cedar',
-        description='NO.25 · 松 — 单色像素冬夜终端小游戏 & 屏保',
+        description='NO.25 · Cedar — Monochrome pixel winter terminal game & screensaver',
     )
     p.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
-    p.add_argument('-s', '--screensaver', action='store_true', help='屏保模式（无底部提示，按任意键退出）')
-    p.add_argument('--clock', action='store_true', help='右上角显示极简时钟与日期')
-    p.add_argument('--paper', action='store_true', help='启动时使用暖纸白天主题')
-    p.add_argument('--mode', choices=('pixel', 'bayer', 'wire'), default='pixel', help='像素肌理模式')
-    p.add_argument('--no-intro', action='store_true', help='跳过雪狐开场动画')
-    p.add_argument('--intro', action='store_true', help='屏保模式下也先播放雪狐开场动画')
-    p.add_argument('--idle', type=float, default=60.0, help='闲置多少秒自动进入屏保（0 表示关闭，默认 60）')
-    p.add_argument('--fps', type=float, default=24.0, help='目标帧率（默认 24）')
-    p.add_argument('--demo-fox', action='store_true', help='循环播放美化后的小雪狐跑入动画')
-    p.add_argument('--snapshot', type=float, default=-1.0, help='渲染一帧到 stdout 后退出（测试用，参数为模拟秒数）')
+    p.add_argument('-s', '--screensaver', action='store_true', help='screensaver mode (no HUD, press any key to exit)')
+    p.add_argument('--clock', action='store_true', help='show a minimal clock and date in the top-right corner')
+    p.add_argument('--paper', action='store_true', help='start with the warm paper daytime theme')
+    p.add_argument('--mode', choices=('pixel', 'bayer', 'wire'), default='pixel', help='texture mode')
+    p.add_argument('--no-intro', action='store_true', help='skip the snow fox intro animation')
+    p.add_argument('--intro', action='store_true', help='play the snow fox intro before the screensaver too')
+    p.add_argument('--idle', type=float, default=60.0, help='idle seconds before auto-screensaver (0 disables, default 60)')
+    p.add_argument('--fps', type=float, default=24.0, help='target frame rate (default 24)')
+    p.add_argument('--demo-fox', action='store_true', help='loop the snow fox intro animation')
+    p.add_argument('--snapshot', type=float, default=-1.0, help='render one frame to stdout and exit (simulated seconds, for tests)')
     return p.parse_args()
 
 

@@ -1,29 +1,29 @@
-# NO.25 · 松 (Cedar) — Linux 终端像素冬夜小游戏 & 屏保
+# NO.25 · Cedar — A Pixel Winter Night TUI Game & Screensaver for Linux Terminals
 
-基于单文件网页版 `web/NO_25-cedar.html` 移植增强的 **零依赖 Python 3 终端 TUI 小游戏 & 屏保**，使用 TrueColor 半块字符（`▀`）实现双倍竖向像素密度，并重制了流畅的四相奔跑小雪狐开场动画。
+A zero-dependency **Python 3 terminal TUI game & screensaver**, ported and enhanced from the single-file web version `web/NO_25-cedar.html`. It uses TrueColor half-block characters (`▀`) for double vertical pixel density, and features a re-animated, articulated snow fox intro with a four-phase run cycle.
 
-## 目录结构
+## Project Layout
 
-- `bin/cedar`：可直接运行的成品可执行脚本（由 `make build` 从 `src/cedar.py` 同步）
-- `src/cedar.py`：完整源代码（仅使用 Python 标准库，无 pip 依赖）
-- `web/NO_25-cedar.html`：原始网页版参考文件
-- `tests/test_cedar.py`：零依赖 unittest 测试套件
-- `Makefile`：常用开发命令（`build` / `test` / `check` / `snapshot` 等）
-- `install.sh`：一键安装 / 卸载脚本
-- `CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE`：版本记录、贡献指南与 MIT 许可
-- `README.md`：本说明与安装步骤
+- `bin/cedar` — ready-to-run executable (synced from `src/cedar.py` by `make build`)
+- `src/cedar.py` — full source code (Python standard library only, no pip dependencies)
+- `web/NO_25-cedar.html` — original web reference version
+- `tests/test_cedar.py` — zero-dependency unittest suite
+- `Makefile` — handy dev commands (`build` / `test` / `check` / `snapshot`, etc.)
+- `install.sh` — one-step install / uninstall script
+- `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE` — release notes, contribution guide, MIT license
+- `README.md` — this document
 
-## 环境要求
+## Requirements
 
 - Linux / macOS / Termux
-- Python **3.10+**（当前打包环境：Python 3.14.4）
-- 支持 UTF-8 与真彩色（`COLORTERM=truecolor`）或 256 色的终端；支持 SGR 鼠标协议的终端可获得完整悬停选择框与拖拽交互
+- Python **3.10+** (packaged with Python 3.14.4)
+- A UTF-8 terminal with true color (`COLORTERM=truecolor`) or 256 colors; terminals supporting the SGR mouse protocol get hover reticles and drag interactions
 
-## 安装步骤
+## Installation
 
-### 方式一：一键脚本安装（推荐）
+### Option 1: install script (recommended)
 
-解压后进入目录并运行：
+After extracting the archive, enter the directory and run:
 
 ```bash
 tar -xf cedar-tui.tar
@@ -31,19 +31,19 @@ cd cedar-tui
 ./install.sh
 ```
 
-脚本会把成品安装到 `~/.local/share/cedar/cedar.py` 并在 `~/.local/bin/cedar` 创建启动入口。如果 `~/.local/bin` 不在 `PATH` 中，把下面这行加进 `~/.bashrc` 或 `~/.zshrc` 后重开终端：
+The script installs the game to `~/.local/share/cedar/cedar.py` and creates the launcher at `~/.local/bin/cedar`. If `~/.local/bin` is not in your `PATH`, add this line to `~/.bashrc` or `~/.zshrc` and reopen your terminal:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-卸载：
+Uninstall:
 
 ```bash
 ./install.sh --uninstall
 ```
 
-### 方式二：手动安装
+### Option 2: manual install
 
 ```bash
 mkdir -p ~/.local/bin
@@ -51,78 +51,78 @@ cp bin/cedar ~/.local/bin/cedar
 chmod +x ~/.local/bin/cedar
 ```
 
-或免安装直接运行：
+Or run it straight from the repo without installing:
 
 ```bash
 ./bin/cedar
 ```
 
-## 启动参数
+## Command-line Options
 
-| 命令 | 说明 |
+| Command | Description |
 | --- | --- |
-| `cedar` | 启动交互式游戏（先播放小雪狐跑入开场动画，按任意键可跳过） |
-| `cedar -s` | 屏保模式（隐藏底栏、自动慢转、按任意键或点击退出） |
-| `cedar -s --clock` | 屏保模式并在右上角显示极简时钟与日期 |
-| `cedar --idle 60` | 闲置 60 秒自动进入屏保（传 `0` 关闭，默认 `60`） |
-| `cedar --demo-fox` | 循环播放美化后的小雪狐跑入动画 |
-| `cedar --paper` | 启动时使用暖纸白天主题 |
-| `cedar --mode bayer` | 指定肌理模式（`pixel` / `bayer` / `wire`） |
-| `cedar --no-intro` | 跳过开场动画 |
-| `cedar --intro` | 屏保模式下也先播放开场动画 |
-| `cedar --fps 24` | 设置目标帧率（默认 `24`） |
-| `cedar --snapshot 2` | 模拟指定秒数后渲染一帧到 stdout 并退出（测试用） |
-| `cedar --version` | 显示版本号 |
-| `cedar --help` | 查看全部参数 |
+| `cedar` | Start the interactive game (plays the snow fox intro first; press any key to skip) |
+| `cedar -s` | Screensaver mode (hides the bottom bar, auto-spins slowly, press any key or click to exit) |
+| `cedar -s --clock` | Screensaver mode with a minimal clock and date in the top-right corner |
+| `cedar --idle 60` | Enter the screensaver after 60 seconds of inactivity (`0` disables, default `60`) |
+| `cedar --demo-fox` | Loop the enhanced snow fox intro animation |
+| `cedar --paper` | Start with the warm paper daytime theme |
+| `cedar --mode bayer` | Set the texture mode (`pixel` / `bayer` / `wire`) |
+| `cedar --no-intro` | Skip the intro animation |
+| `cedar --intro` | Also play the intro animation in screensaver mode |
+| `cedar --fps 24` | Set the target frame rate (default `24`) |
+| `cedar --snapshot 2` | Simulate the given number of seconds, render one frame to stdout and exit (for testing) |
+| `cedar --version` | Print the version |
+| `cedar --help` | Show all options |
 
-## 交互说明
+## Controls
 
-### 键盘操作
+### Keyboard
 
-- `←` / `→`（或 `a` / `d`）：手动旋转圣诞树（带惯性）
-- `Space` / `g`：起风吹雪（4~8 秒随机阵风）
-- `w`：拂树扫雪
-- `b`：揉雪球 / 继续滚大
-- `n`：将两个雪球叠成戴帽小雪人（挥手撒雪拼 `MERRY CHRISTMAS`）
-- `[` / `]`：左右推动最后一个雪人（撞到另一个会双双散架）
-- `f`：轻抚小雪狐（蹦跳、眯眼、冒爱心）
-- `l`：开关左侧提灯
-- `x`：抽掉 / 扶回右侧置物架木棍
-- `m` / `1`：切换像素 / 版画 / 镂空肌理
-- `t` / `2`：墨 / 纸昼夜交替（日月落山升起 + Bayer 颗粒过场）
-- `r` / `3`：开关自动慢转
-- `o` / `5`：开关环绕题字（`SILENT NIGHT · NO.25 · 2027`）
-- `p` / `6`：开关水平剖面扫描线
-- `c`：开关右上角极简时钟
-- `i`：重播小雪狐开场动画
-- `s`：进入屏保模式
-- `?`：开关按键帮助
-- `q` / `Esc`：退出（自动恢复光标、原屏幕及鼠标状态）
+- `←` / `→` (or `a` / `d`): rotate the Christmas tree (with inertia)
+- `Space` / `g`: blow a gust of wind and snow (random 4–8 second gust)
+- `w`: brush snow off the tree
+- `b`: pack a snowball / keep rolling it bigger
+- `n`: stack two snowballs into a snowman in a hat (waves and sprays snow to spell `MERRY CHRISTMAS`)
+- `[` / `]`: push the last snowman left or right (colliding with another shatters both)
+- `f`: pet the snow fox (hops, squints, hearts float up)
+- `l`: toggle the lantern on the left
+- `x`: pull out / put back the shelf support stick on the right
+- `m` / `1`: cycle pixel / woodcut / wireframe texture
+- `t` / `2`: toggle ink / paper day–night theme (sun and moon set and rise with a Bayer grain transition)
+- `r` / `3`: toggle auto-spin
+- `o` / `5`: toggle orbiting lettering (`SILENT NIGHT · NO.25 · 2027`)
+- `p` / `6`: toggle horizontal cross-section scanlines
+- `c`: toggle the minimal clock in the top-right corner
+- `i`: replay the snow fox intro animation
+- `s`: enter screensaver mode
+- `?`: toggle the key help
+- `q` / `Esc`: quit (restores cursor, screen and mouse state)
 
-### 鼠标操作
+### Mouse
 
-- 悬停在雪球、装饰物、雪人、支撑木棍、倾斜木板上会显示四角白色选择框
-- 拖树身可旋转圣诞树；拂过树枝可扫落积雪并留下淡出拖尾
-- 拖雪地揉雪球（守恒地面积雪，裸地只滚不长大）；贴地推着滚大，拎空甩出有抛物线
-- 雪球拖到或从上方掉在另一个雪球上会自动合成雪人；砸树会按部位弹性抖动；砸雪狐会让它冒 X 眼抖雪；滚太大自动爆成雪雾
-- 轻点雪人会挥手重放天空拼字；拖动雪人可移动或抛掷，高处摔落散架，两个雪人相撞会双双散架
-- 拖 8 件装饰物（素球/棱晶/丝带 `ribbonL`/结扣/铃铛/雪徽/星芒/彩带 `ribbonR`）挂树或放回木架
-- 点击或抽离右侧木棍可倾斜木架滑落装饰；点倾斜木板或地上木棍即可扶平复位
-- 点击画架换肌理、发条钥匙开关自转、信箱立小旗开关题字、树顶星强制起风 15 秒、月亮/太阳切换昼夜、提灯开关光晕
+- Hovering over snowballs, ornaments, snowmen, the support stick or the tilted board shows a white four-corner selection box
+- Drag the tree to rotate it; brush over the branches to sweep snow off and leave fading trails
+- Drag on the snow to pack a snowball (snow on the ground is conserved; bare ground only rolls it without growing); push it along the ground to grow it, lift and throw it for a parabolic arc
+- Drag a snowball onto another, or drop one onto another from above, to merge them into a snowman; hitting the tree makes it jiggle elastically by region; hitting the fox gives it X eyes and a snow shake; rolling one too big bursts it into snow mist
+- Click a snowman to make it wave and replay the sky lettering; drag a snowman to move or throw it — dropping from high up shatters it, and two colliding snowmen shatter both
+- Drag the 8 ornaments (bauble / prism / ribbon `ribbonL` / bow / bell / snowflake / star / streamer `ribbonR`) onto the tree or back onto the shelf
+- Click or pull out the stick on the right to tilt the shelf and slide ornaments off; click the tilted board or the stick on the ground to prop it back up
+- Click the easel to change texture, the wind-up key to toggle auto-spin, the mailbox flag to toggle lettering, the star on top to force a 15-second gust, the moon/sun to switch day/night, and the lantern to toggle its glow
 
-## 开发与测试
+## Development & Testing
 
-只改 `src/cedar.py`，改完用 `make build` 同步 `bin/cedar`：
+Only edit `src/cedar.py`, then sync `bin/cedar` with `make build`:
 
 ```bash
-make build     # 同步 bin/cedar
-make test      # 运行全部测试（仅标准库）
+make build     # sync bin/cedar
+make test      # run the full test suite (stdlib only)
 make check     # build + test
-make snapshot  # 终端里渲染一帧快照
+make snapshot  # render one frame to the terminal
 ```
 
-测试覆盖 CLI 参数、各主题 / 肌理快照帧、`NO_COLOR` 降级、非 TTY 回退、画布渲染、按键交互、雪球→雪人流程、闲置屏保与安装脚本，共 29 项。CI 在 Python 3.10 / 3.11 / 3.12 / 3.13 上运行同一套测试。
+The suite covers CLI options, snapshot frames for every theme / texture, `NO_COLOR` fallback, non-TTY fallback, canvas rendering, key interactions, the snowball-to-snowman flow, idle screensaver and the install script — 29 tests in total. CI runs the same suite on Python 3.10 / 3.11 / 3.12 / 3.13.
 
-## 许可
+## License
 
 [MIT](LICENSE)

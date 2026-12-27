@@ -3,13 +3,13 @@ PYTHON ?= python3
 .PHONY: help build test check snapshot install uninstall clean
 
 help:
-	@echo "make build     从 src/cedar.py 同步 bin/cedar 成品"
-	@echo "make test      运行全部单元测试（标准库 unittest）"
-	@echo "make check     build + 校验产物同步 + 跑测试"
-	@echo "make snapshot  渲染一帧快照到终端（不进入交互）"
-	@echo "make install   安装到 ~/.local（等价于 ./install.sh）"
-	@echo "make uninstall 卸载 ~/.local 下的 cedar"
-	@echo "make clean     清理测试缓存"
+	@echo "make build     Sync bin/cedar from src/cedar.py"
+	@echo "make test      Run the full unittest suite (stdlib only)"
+	@echo "make check     build + verify sync + run tests"
+	@echo "make snapshot  Render one frame to the terminal (non-interactive)"
+	@echo "make install   Install to ~/.local (same as ./install.sh)"
+	@echo "make uninstall Remove cedar from ~/.local"
+	@echo "make clean     Remove test caches"
 
 build:
 	cp src/cedar.py bin/cedar

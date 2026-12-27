@@ -1,6 +1,6 @@
-"""cedar 交付测试套件（仅标准库 unittest，零外部依赖）。
+"""cedar delivery test suite (stdlib unittest only, zero external dependencies).
 
-运行：python3 -m unittest discover -s tests -v
+Run: python3 -m unittest discover -s tests -v
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ BIN = ROOT / 'bin' / 'cedar'
 
 
 def load_cedar():
-    """以模块方式加载 src/cedar.py（文件名 cedar.py，可直接 import）。"""
+    """Load src/cedar.py as a module (the file is named cedar.py, directly importable)."""
     spec = importlib.util.spec_from_file_location('cedar', SRC)
     mod = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
@@ -44,9 +44,9 @@ def run_cli(*args: str, env: dict[str, str] | None = None, timeout: float = 20.0
 
 class TestRepoHygiene(unittest.TestCase):
     def test_bin_matches_src(self):
-        """bin/cedar 是 src/cedar.py 的同步构建产物。"""
+        """bin/cedar is a synced build artifact of src/cedar.py."""
         self.assertEqual(SRC.read_bytes(), BIN.read_bytes(),
-                         'bin/cedar 与 src/cedar.py 不一致，请运行 make build')
+                         'bin/cedar is out of sync with src/cedar.py; run make build')
 
     def test_syntax_compiles(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -87,8 +87,8 @@ class TestSnapshot(unittest.TestCase):
     def assert_frame(self, res):
         self.assertEqual(res.returncode, 0, res.stderr.decode('utf-8', 'replace'))
         out = res.stdout
-        self.assertTrue(out.startswith(b'\x1b[H'), '帧应以光标归位开头')
-        self.assertIn(b'\x1b[0m', out, '帧应重置 SGR 样式')
+        self.assertTrue(out.startswith(b'\x1b[H'), 'frame should start with cursor-home')
+        self.assertIn(b'\x1b[0m', out, 'frame should reset SGR style')
         self.assertGreater(len(out), 5000)
 
     def test_default_snapshot(self):
@@ -97,7 +97,7 @@ class TestSnapshot(unittest.TestCase):
     def test_snapshot_advances_time(self):
         a = run_cli('--snapshot', '0', '--no-intro').stdout
         b = run_cli('--snapshot', '1.5', '--no-intro').stdout
-        self.assertNotEqual(a, b, '不同模拟时间应渲染出不同画面')
+        self.assertNotEqual(a, b, 'different simulated times should render different frames')
 
     def test_all_themes_modes_flags(self):
         combos = [
@@ -115,7 +115,7 @@ class TestSnapshot(unittest.TestCase):
         res = run_cli('--snapshot', '0', '--no-intro', env={'NO_COLOR': '1'})
         self.assertEqual(res.returncode, 0)
         out = res.stdout
-        self.assertNotIn(b'\x1b[38;2;', out, 'NO_COLOR 下不应输出真彩色 SGR')
+        self.assertNotIn(b'\x1b[38;2;', out, 'no truecolor SGR should be emitted under NO_COLOR')
         self.assertIn(b'\x1b[H', out)
 
     def test_non_tty_falls_back_to_snapshot(self):
@@ -142,7 +142,7 @@ class TestCanvasAndHelpers(unittest.TestCase):
             self.assertLessEqual(idx, 255)
         self.assertEqual(c.rgb_to_256(0, 0, 0), 16)
         self.assertEqual(c.rgb_to_256(255, 255, 255), 231)
-        self.assertEqual(c.rgb_to_256(255, 0, 0), 196, '纯红应映射到 196')
+        self.assertEqual(c.rgb_to_256(255, 0, 0), 196, 'pure red should map to 196')
 
     def test_display_width(self):
         c = self.cedar
@@ -161,7 +161,7 @@ class TestCanvasAndHelpers(unittest.TestCase):
         cv.clear((0, 0, 0))
         cv.pxi(3, 4, (100, 100, 100))
         self.assertEqual(cv.pixels[4 * cv.w + 3], (100, 100, 100))
-        cv.pxi(-1, 999, (1, 2, 3))  # 越界静默忽略
+        cv.pxi(-1, 999, (1, 2, 3))  # out of bounds is silently ignored
         cv.blend_px(3, 4, (200, 200, 200), 0.5)
         self.assertEqual(cv.pixels[4 * cv.w + 3], (150, 150, 150))
 
@@ -169,8 +169,8 @@ class TestCanvasAndHelpers(unittest.TestCase):
         cv = self.cedar.PixelCanvas(20, 10)
         cv.put_text(0, 15, '松松松', (255, 255, 255))
         self.assertIn((0, 15), cv.overlays)
-        self.assertIn((0, 16), cv.overlays)  # 宽字符占位
-        self.assertNotIn((0, 19), cv.overlays)  # 第三个宽字符放不下，整字裁剪
+        self.assertIn((0, 16), cv.overlays)  # wide-char placeholder
+        self.assertNotIn((0, 19), cv.overlays)  # third wide char does not fit, clipped whole
 
     def test_render_modes(self):
         for mode in ('truecolor', '256', 'mono'):
@@ -214,7 +214,7 @@ class TestGameLogic(unittest.TestCase):
         for key in ('q', 'Q', '\x1b', '\x03'):
             g = self.make_game('--no-intro')
             g.intro = None
-            self.assertFalse(g.handle_key(key), f'{key!r} 应退出')
+            self.assertFalse(g.handle_key(key), f'{key!r} should quit')
 
     def test_toggles(self):
         g = self.make_game('--no-intro')
@@ -249,7 +249,7 @@ class TestGameLogic(unittest.TestCase):
         g.intro = None
         self.assertTrue(g.handle_key('g'))
         self.assertGreater(g.gust_left, 0)
-        self.assertTrue(g.handle_key('w'))  # 不应抛异常
+        self.assertTrue(g.handle_key('w'))  # should not raise
 
     def test_snowball_and_snowman_flow(self):
         g = self.make_game('--no-intro')
