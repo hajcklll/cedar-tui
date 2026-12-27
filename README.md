@@ -4,6 +4,8 @@
 
 [English](#english) · [简体中文](#简体中文)
 
+![NO.25 · Cedar — a pixel winter night in your terminal](docs/screenshot.png)
+
 ---
 
 ## English
@@ -16,6 +18,7 @@ A single-file **Python 3 terminal TUI game & screensaver**, ported and enhanced 
 - `src/cedar.py` — full source code (Python standard library only)
 - `web/NO_25-cedar.html` — original web reference version
 - `tests/test_cedar.py` — zero-dependency unittest suite (29 tests)
+- `docs/screenshot.png` — gameplay screenshot (160×45 terminal, 1920×1080)
 - `Makefile` — dev commands (`build` / `test` / `check` / `snapshot`, etc.)
 - `install.sh` — one-step install / uninstall script
 - `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE` — release notes, contribution guide, MIT license
@@ -132,6 +135,7 @@ The suite covers CLI options, snapshot frames for every theme / texture, `NO_COL
 - `src/cedar.py` — 完整源代码（仅标准库）
 - `web/NO_25-cedar.html` — 原始网页版参考文件
 - `tests/test_cedar.py` — 零依赖 unittest 测试套件（29 项）
+- `docs/screenshot.png` — 游戏截图（160×45 终端，1920×1080）
 - `Makefile` — 常用开发命令（`build` / `test` / `check` / `snapshot` 等）
 - `install.sh` — 一键安装 / 卸载脚本
 - `CHANGELOG.md`、`CONTRIBUTING.md`、`LICENSE` — 版本记录、贡献指南与 MIT 许可

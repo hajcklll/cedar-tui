@@ -7,7 +7,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 ### Changed
 - All in-game text, toasts, HUD, help overlay and CLI help are now in English
 - Mode labels are now `Pixel` / `Woodcut` / `Wire`; ornaments now have English names
-- README is now bilingual (English + 简体中文); CONTRIBUTING and Makefile help translated to English
+- README is now bilingual (English + 简体中文) with a gameplay screenshot; CONTRIBUTING and Makefile help translated to English
 
 ## [1.1.0] - 2026-12-27
 
